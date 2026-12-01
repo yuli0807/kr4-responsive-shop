@@ -678,8 +678,12 @@ footer[id] {
   text-align: left;
 }
 
-.product-table th {
+.product-table thead th {
   background-color: var(--color-surface);
+  font-weight: 700;
+}
+
+.product-table tbody tr > :first-child {
   font-weight: 700;
 }
 
