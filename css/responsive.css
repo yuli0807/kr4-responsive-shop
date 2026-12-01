@@ -334,9 +334,15 @@ body {
   }
 }
 
-@media (max-width: 1279px) {
-  .back-to-top {
-    position: static;
-    margin: 16px 16px 16px auto;
+@media (768px <= width < 880px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px 28px;
+  }
+
+  .site-footer__contacts {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }
