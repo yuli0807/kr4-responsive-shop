@@ -3,38 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <<meta name="description" content="Каталог свежих букетов FlowerShop.">
+  <meta name="description" content="Каталог свежих букетов FlowerShop.">
   <title>Каталог букетов — FlowerShop</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">FlowerShop</a>
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__mark" aria-hidden="true">FS</span>
+        <span class="site-header__brand">
+          <span class="site-header__name">FlowerShop</span>
+          <span class="site-header__tagline">Цветы для важных моментов</span>
+        </span>
+      </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Оформить заказ</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
         </ul>
       </nav>
+
+      <a class="button site-header__order" href="order.html">Оформить заказ</a>
     </div>
   </header>
 
@@ -93,7 +88,6 @@
     </aside>
 
     <section class="catalog-products">
-      <h2>Список товаров</h2>
 
       <div class="products-grid">
 
@@ -106,7 +100,7 @@
           
           <div class="product-card__actions">
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-            <a class="button button--secondary product-card__button" href="product-1.html">Подробнее</a>
+            <a class="button button--secondary product-card__button" href="product-1.html" aria-label="Подробнее о букете Пионовидные розы «Джульетта»">Подробнее</a>
           </div>
         </article>
 
@@ -119,7 +113,7 @@
           
           <div class="product-card__actions">
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-            <a class="button button--secondary product-card__button" href="product-2.html">Подробнее</a>
+            <a class="button button--secondary product-card__button" href="product-2.html" aria-label="Подробнее о букете Ранункулюсы «Пудра»">Подробнее</a>
           </div>
         </article>
 
@@ -131,7 +125,7 @@
           
           <div class="product-card__actions">
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
-            <a class="button button--secondary product-card__button" href="product-3.html">Подробнее</a>
+            <a class="button button--secondary product-card__button" href="product-3.html" aria-label="Подробнее о букете Кустовые розы «Закат»">Подробнее</a>
           </div>
         </article>
 
@@ -141,7 +135,10 @@
           <h3 class="product-card__title">Гладиолусы «Нежность»</h3>
           <p class="product-card__description">7 гладиолусов пастельных оттенков.</p>
           <p class="product-card__price">Цена: 3000 руб.</p>
-          <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          <div class="product-card__actions">
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+            <a class="button button--secondary product-card__button" href="product-4.html" aria-label="Подробнее о букете Гладиолусы «Нежность»">Подробнее</a>
+          </div>
         </article>
 
         <article class="product-card">
@@ -149,15 +146,22 @@
           <h3 class="product-card__title">Лилии «Белый сад»</h3>
           <p class="product-card__description">7 белоснежных лилий с тонким ароматом.</p>
           <p class="product-card__price">Цена: 4900 руб.</p>
-          <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          <div class="product-card__actions">
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+            <a class="button button--secondary product-card__button" href="product-5.html" aria-label="Подробнее о букете Лилии «Белый сад»">Подробнее</a>
+          </div>
         </article>
 
         <article class="product-card">
           <img class="product-card__image" src="images/tulips.jpg" alt="Тюльпаны весенние">
+          <span class="product-card__badge">Хит</span>
           <h3 class="product-card__title">Тюльпаны весенние</h3>
           <p class="product-card__description">41 тюльпан нежных оттенков в крафтовой бумаге.</p>
           <p class="product-card__price">Цена: 7800 руб.</p>
-          <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          <div class="product-card__actions">
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+            <a class="button button--secondary product-card__button" href="product-6.html" aria-label="Подробнее о букете Тюльпаны весенние">Подробнее</a>
+          </div>
         </article>
 
         <article class="product-card">
@@ -165,7 +169,10 @@
           <h3 class="product-card__title">Ромашки «Лето»</h3>
           <p class="product-card__description">Лёгкий полевой букет из ромашек.</p>
           <p class="product-card__price">Цена: 3200 руб.</p>
-          <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          <div class="product-card__actions">
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+            <a class="button button--secondary product-card__button" href="product-7.html" aria-label="Подробнее о букете Ромашки «Лето»">Подробнее</a>
+          </div>
         </article>
 
         <article class="product-card">
@@ -173,7 +180,10 @@
           <h3 class="product-card__title">Пионы «Розовое облако»</h3>
           <p class="product-card__description">7 крупных пионов в упаковке.</p>
           <p class="product-card__price">Цена: 5200 руб.</p>
-          <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          <div class="product-card__actions">
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+            <a class="button button--secondary product-card__button" href="product-8.html" aria-label="Подробнее о букете Пионы «Розовое облако»">Подробнее</a>
+          </div>
         </article>
 
         <article class="product-card">
@@ -182,7 +192,10 @@
           <h3 class="product-card__title">Микс в корзине «Любовь»</h3>
           <p class="product-card__description">Композиция в плетёной корзине с разными оттенками пионов.</p>
           <p class="product-card__price">Цена: 6500 руб.</p>
-          <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+          <div class="product-card__actions">
+            <a class="button button--primary product-card__button" href="order.html">Заказать</a>
+            <a class="button button--secondary product-card__button" href="product-9.html" aria-label="Подробнее о букете Микс в корзине «Любовь»">Подробнее</a>
+          </div>
         </article>
 
       </div>
@@ -191,12 +204,56 @@
   </section>
 </main>
 
-  <footer>
-    <p>&copy; 2026 FlowerShop. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__identity">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__mark" aria-hidden="true">FS</span>
+          <span class="site-header__brand">
+            <span class="site-header__name">FlowerShop</span>
+            <span class="site-header__tagline">Цветы для важных моментов</span>
+          </span>
+        </a>
+        <p class="site-footer__copyright">© 2026 FlowerShop. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__links">
+        <nav aria-label="Навигация в подвале">
+          <ul class="site-footer__nav">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="about.html">О нас</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      </div>
+
+      <div class="site-footer__contacts">
+        <h2>Контакты</h2>
+        <dl class="site-footer__details">
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/address.png" width="16" height="16" alt="">Адрес</dt>
+            <dd>г. Москва, ул. Арбат, 10</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/phone.png" width="16" height="16" alt="">Телефон</dt>
+            <dd><a href="tel:+79067874323">+7 (906) 787-43-23</a></dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/clock.png" width="16" height="16" alt="">Часы работы</dt>
+            <dd>Ежедневно с 9:00 до 21:00</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/email.png" width="16" height="16" alt="">E-mail</dt>
+            <dd><a href="mailto:info@flowershop.ru">info@flowershop.ru</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
   </footer>
 
-<a class="scroll-top" href="#" aria-label="Наверх">↑</a>
+<a class="scroll-top back-to-top" href="#" aria-label="Наверх"><span aria-hidden="true">✿</span></a>
 
 </body>
 </html>

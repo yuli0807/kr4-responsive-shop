@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Лёгкий полевой букет из ромашек.">
+  <title>Ромашки «Лето» — FlowerShop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/product-details.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__mark" aria-hidden="true">FS</span>
+        <span class="site-header__brand">
+          <span class="site-header__name">FlowerShop</span>
+          <span class="site-header__tagline">Цветы для важных моментов</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <a class="button site-header__order" href="order.html">Оформить заказ</a>
+    </div>
+  </header>
+
+  <main class="product-page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span aria-hidden="true">/</span>
+      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current" aria-current="page">Ромашки «Лето»</span>
+    </nav>
+
+    <section class="section" aria-labelledby="product-title">
+      <div class="product-detail">
+        <div class="product-detail__image">
+          <img src="images/daisies.jpg" width="900" height="838" alt="Ромашки «Лето»">
+        </div>
+
+        <div class="product-detail__info">
+          <h1 class="product-detail__title" id="product-title">Ромашки «Лето»</h1>
+          <p class="product-detail__price">Цена: 3200 руб.</p>
+          <p class="product-detail__description">Лёгкий полевой букет из ромашек.</p>
+          <p class="product-detail__description">Белые лепестки и жёлтые серединки напоминают о летних полевых цветах. Его можно подарить на встрече с друзьями или просто поставить дома в вазу.</p>
+
+          <div class="product-detail__actions">
+            <a class="button button--primary" href="order.html">Заказать</a>
+            <a class="button button--secondary" href="catalog.html">В каталог</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="product-specs">
+      <h2 class="section__title" id="product-specs">Характеристики букета</h2>
+      <div class="table-wrapper">
+        <table class="product-table" aria-labelledby="product-specs">
+          <thead>
+            <tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Состав</th><td>Ромашки</td></tr>
+            <tr><th scope="row">Стиль</th><td>Полевой букет</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__identity">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__mark" aria-hidden="true">FS</span>
+          <span class="site-header__brand">
+            <span class="site-header__name">FlowerShop</span>
+            <span class="site-header__tagline">Цветы для важных моментов</span>
+          </span>
+        </a>
+        <p class="site-footer__copyright">© 2026 FlowerShop. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__links">
+        <nav aria-label="Навигация в подвале">
+          <ul class="site-footer__nav">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="about.html">О нас</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      </div>
+
+      <div class="site-footer__contacts">
+        <h2>Контакты</h2>
+        <dl class="site-footer__details">
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/address.png" width="16" height="16" alt="">Адрес</dt>
+            <dd>г. Москва, ул. Арбат, 10</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/phone.png" width="16" height="16" alt="">Телефон</dt>
+            <dd><a href="tel:+79067874323">+7 (906) 787-43-23</a></dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/clock.png" width="16" height="16" alt="">Часы работы</dt>
+            <dd>Ежедневно с 9:00 до 21:00</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/email.png" width="16" height="16" alt="">E-mail</dt>
+            <dd><a href="mailto:info@flowershop.ru">info@flowershop.ru</a></dd>
+          </div>
+        </dl>
+        <nav class="social-links" aria-label="Социальные сети">
+          <ul class="social-links__list">
+            <li>
+              <a class="social-links__link" href="https://telegram.org/" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/telegram.png" width="23" height="23" alt="">
+              </a>
+            </li>
+            <li>
+              <a class="social-links__link" href="https://wa.me/79067874323" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/whatsapp.png" width="23" height="23" alt="">
+              </a>
+            </li>
+            <li>
+              <a class="social-links__link" href="https://vk.com/" aria-label="ВКонтакте" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/vk.png" width="23" height="23" alt="">
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <a class="scroll-top back-to-top" href="#" aria-label="Наверх"><span aria-hidden="true">✿</span></a>
+</body>
+</html>
