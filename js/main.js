@@ -72,3 +72,68 @@ orderForm.addEventListener('submit', (event) => {
   // Закрываем модальное окно.
   orderDialog.close();
 });
+
+const orderPageForm = document.getElementById('order-form-page');
+const bouquetSelect = document.getElementById('page-bouquet');
+const timeSelect = document.getElementById('page-time');
+const bouquetImage = document.getElementById('order-preview-image');
+const bouquetName = document.getElementById('order-preview-name');
+const bouquetPrice = document.getElementById('order-preview-price');
+const orderStatus = document.getElementById('order-page-status');
+
+const defaultPhoto = bouquetImage.getAttribute('src');
+const defaultAlt = bouquetImage.alt;
+const defaultPreviewText = bouquetName.textContent;
+const priceFormat = new Intl.NumberFormat('ru-RU');
+
+function updateBouquetPreview() {
+  const option = bouquetSelect.selectedOptions[0];
+  const hasBouquet = Boolean(option?.value);
+
+  bouquetName.textContent = hasBouquet ? option.value : defaultPreviewText;
+  bouquetImage.src = hasBouquet ? option.dataset.image : defaultPhoto;
+  bouquetImage.alt = hasBouquet ? option.value : defaultAlt;
+  bouquetPrice.textContent = hasBouquet
+    ? `${priceFormat.format(Number(option.dataset.price))} ₽`
+    : '';
+  bouquetPrice.hidden = !hasBouquet;
+}
+
+bouquetSelect.addEventListener('change', updateBouquetPreview);
+window.addEventListener('pageshow', updateBouquetPreview);
+
+orderPageForm.addEventListener('input', () => {
+  orderStatus.replaceChildren();
+});
+
+orderPageForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const data = new FormData(orderPageForm);
+  const date = data.get('date');
+  const comment = data.get('comment').trim();
+
+  const details = [
+    `Букет: ${data.get('bouquet')}`,
+    `Имя: ${data.get('name').trim()}`,
+    `Телефон: ${data.get('phone')}`,
+    `Электронная почта: ${data.get('email')}`,
+    `Адрес: ${data.get('address').trim()}`,
+    `Дата доставки: ${date ? date.split('-').reverse().join('.') : 'Уточнить при подтверждении'}`,
+    `Время доставки: ${timeSelect.selectedOptions[0].textContent}`,
+  ];
+
+  if (comment) {
+    details.push(`Комментарий: ${comment}`);
+  }
+
+  const subject = encodeURIComponent('Заявка на букет — FlowerShop');
+  const body = encodeURIComponent(details.join('\r\n'));
+
+  const draftLink = document.createElement('a');
+  draftLink.href = `${orderPageForm.action}?subject=${subject}&body=${body}`;
+  draftLink.textContent = 'Открыть письмо ещё раз';
+
+  orderStatus.replaceChildren(draftLink);
+  draftLink.click();
+});

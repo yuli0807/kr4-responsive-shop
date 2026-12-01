@@ -6,44 +6,40 @@
   <meta name="description" content="Пионовидные розы «Джульетта» — FlowerShop.">
   <title>Пионовидные розы «Джульетта» — FlowerShop</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/product-details.css">
 </head>
 
 <body>
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">FlowerShop</a>
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__mark" aria-hidden="true">FS</span>
+        <span class="site-header__brand">
+          <span class="site-header__name">FlowerShop</span>
+          <span class="site-header__tagline">Цветы для важных моментов</span>
+        </span>
+      </a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Оформить заказ</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
         </ul>
       </nav>
+
+      <a class="button site-header__order" href="order.html">Оформить заказ</a>
     </div>
   </header>
 
-  <main>
+  <main class="product-page">
 
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span aria-hidden="true">/</span>
       <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
       <span class="breadcrumbs__current">Пионовидные розы «Джульетта»</span>
     </nav>
@@ -53,7 +49,7 @@
 
         <div class="product-detail__image">
           <span class="product-detail__badge">Хит</span>
-          <img src="images/roses-juliette.jpg" alt="Пионовидные розы Джульетта">
+          <img src="images/roses-juliette.jpg" alt="Пионовидные розы Джульетта" width="1119" height="1119">
         </div>
 
         <div class="product-detail__info">
@@ -77,41 +73,43 @@
     <section class="section">
       <h2 class="section__title">Характеристики букета</h2>
 
-      <table class="product-table">
-        <caption>Букет «Джульетта»</caption>
-        <thead>
-          <tr>
-            <th>Параметр</th>
-            <th>Значение</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Состав</td>
-            <td>21 пионовидная роза, упаковка, атласная лента</td>
-          </tr>
-          <tr>
-            <td>Оттенки</td>
-            <td>Нежно-розовые, пудровые</td>
-          </tr>
-          <tr>
-            <td>Размер</td>
-            <td>Большой (высота 60 см)</td>
-          </tr>
-          <tr>
-            <td>Упаковка</td>
-            <td>Цветная бумага, атласная лента</td>
-          </tr>
-          <tr>
-            <td>Стойкость</td>
-            <td>7–10 дней</td>
-          </tr>
-          <tr>
-            <td>Наличие</td>
-            <td>В наличии</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrapper">
+  <table class="product-table">
+          <caption>Букет «Джульетта»</caption>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Значение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Состав</td>
+              <td>21 пионовидная роза, упаковка, атласная лента</td>
+            </tr>
+            <tr>
+              <td>Оттенки</td>
+              <td>Нежно-розовые, пудровые</td>
+            </tr>
+            <tr>
+              <td>Размер</td>
+              <td>Большой (высота 60 см)</td>
+            </tr>
+            <tr>
+              <td>Упаковка</td>
+              <td>Цветная бумага, атласная лента</td>
+            </tr>
+            <tr>
+              <td>Стойкость</td>
+              <td>7–10 дней</td>
+            </tr>
+            <tr>
+              <td>Наличие</td>
+              <td>В наличии</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
 <section class="section" id="reviews">
@@ -159,18 +157,81 @@
       <h2 class="aside-info__title">Оформление и доставка</h2>
       <p class="aside-info__text">
         Нажмите кнопку «Заказать», чтобы перейти к оформлению.  
-        Если вам нужна консультация флориста или помощь с выбором, просто позвоните нам: +7 (900) 000-00-00.
+        Если вам нужна консультация флориста или помощь с выбором, просто позвоните нам: <a href="tel:+79067874323">+7 (906) 787-43-23</a>.
       </p>
     </aside>
 
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 FlowerShop. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    <div class="site-footer__inner">
+      <div class="site-footer__identity">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__mark" aria-hidden="true">FS</span>
+          <span class="site-header__brand">
+            <span class="site-header__name">FlowerShop</span>
+            <span class="site-header__tagline">Цветы для важных моментов</span>
+          </span>
+        </a>
+        <p class="site-footer__copyright">© 2026 FlowerShop. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__links">
+        <nav aria-label="Навигация в подвале">
+          <ul class="site-footer__nav">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="about.html">О нас</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      </div>
+
+      <div class="site-footer__contacts">
+        <h2>Контакты</h2>
+        <dl class="site-footer__details">
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/address.png" width="16" height="16" alt="">Адрес</dt>
+            <dd>г. Москва, ул. Арбат, 10</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/phone.png" width="16" height="16" alt="">Телефон</dt>
+            <dd><a href="tel:+79067874323">+7 (906) 787-43-23</a></dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/clock.png" width="16" height="16" alt="">Часы работы</dt>
+            <dd>Ежедневно с 9:00 до 21:00</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/email.png" width="16" height="16" alt="">E-mail</dt>
+            <dd><a href="mailto:info@flowershop.ru">info@flowershop.ru</a></dd>
+          </div>
+        </dl>
+        <nav class="social-links" aria-label="Социальные сети">
+          <ul class="social-links__list">
+            <li>
+              <a class="social-links__link" href="https://telegram.org/" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/telegram.png" width="23" height="23" alt="">
+              </a>
+            </li>
+            <li>
+              <a class="social-links__link" href="https://wa.me/79067874323" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/whatsapp.png" width="23" height="23" alt="">
+              </a>
+            </li>
+            <li>
+              <a class="social-links__link" href="https://vk.com/" aria-label="ВКонтакте" title="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                <img src="images/social/vk.png" width="23" height="23" alt="">
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
   </footer>
 
-<a class="scroll-top" href="#" aria-label="Наверх">↑</a>
+<a class="scroll-top back-to-top" href="#" aria-label="Наверх"><span aria-hidden="true">✿</span></a>
 
 </body>
 </html>
