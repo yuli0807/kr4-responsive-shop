@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Ранункулюсы «Пудра» — FlowerShop.">
   <title>Ранункулюсы «Пудра» — FlowerShop</title>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/cart.js" defer></script>
 </head>
 
 <body>
@@ -29,7 +36,24 @@
         </ul>
       </nav>
 
-      <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      <div class="site-header__actions">
+        <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" hidden>
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="feature-header-link" href="favorites.html" aria-label="Избранное" data-favorites-link>
+          <span class="feature-header-link__heart" aria-hidden="true">♡</span>
+          <span class="feature-header-link__count" aria-hidden="true" data-favorite-count hidden></span>
+        </a>
+        <a class="feature-header-link" href="account.html" aria-label="Личный кабинет">
+          <span class="feature-person-icon" aria-hidden="true"></span>
+        </a>
+        <a class="feature-header-link" href="cart.html" aria-label="Корзина">
+          <span class="cart-icon" aria-hidden="true"><i></i></span>
+          <span class="feature-header-link__count" data-cart-count aria-hidden="true" hidden></span>
+        </a>
+        <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      </div>
     </div>
   </header>
 
@@ -44,6 +68,7 @@
     <section class="section">
       <div class="product-detail">
         <div class="product-detail__image">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="2"><span aria-hidden="true">♡</span></button>
           <span class="product-detail__badge">Хит</span>
           <img src="images/ranunculus.jpg" alt="Ранункулюсы Пудра" width="977" height="1200">
         </div>
@@ -56,6 +81,7 @@
           <div class="product-detail__actions">
             <a class="button button--primary" href="order.html">Заказать</a>
             <a class="button button--secondary" href="catalog.html">В каталог</a>
+            <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="2">В корзину</button>
           </div>
         </div>
       </div>
@@ -222,5 +248,31 @@
 
   <a class="scroll-top back-to-top" href="#" aria-label="Наверх"><span aria-hidden="true">✿</span></a>
 
+
+  <button class="feature-chat-launcher" type="button" aria-label="Чат" aria-expanded="false" aria-controls="shop-chat" title="Чат FlowerShop">
+    <span class="feature-chat-icon" aria-hidden="true"></span>
+  </button>
+  <dialog class="feature-chat" id="shop-chat" aria-labelledby="shop-chat-title">
+    <div class="feature-chat__heading">
+      <span class="feature-chat__mark" aria-hidden="true">FS</span>
+      <span><strong id="shop-chat-title">Чат FlowerShop</strong><small>Помощник магазина</small></span>
+      <button class="feature-chat__close" type="button" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="feature-chat__messages">
+      <div class="feature-chat__history" role="log" aria-label="Сообщения чата">
+        <p class="feature-chat__message">Здравствуйте! Чем помочь?</p>
+      </div>
+      <div class="feature-chat__topics">
+        <button type="button" data-chat-topic="delivery">Доставка</button>
+        <button type="button" data-chat-topic="payment">Оплата</button>
+        <button type="button" data-chat-topic="bouquet">Подбор букета</button>
+      </div>
+    </div>
+    <form class="feature-chat__compose">
+      <input class="feature-chat__input" type="text" aria-label="Сообщение" placeholder="Напишите вопрос" maxlength="300" required>
+      <button class="feature-chat__send" type="submit" aria-label="Отправить">→</button>
+    </form>
+  </dialog>
+  <p class="cart-status" id="cart-status" role="status"></p>
 </body>
 </html>

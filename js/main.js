@@ -179,7 +179,7 @@ if (orderPageForm) {
     const comment = data.get('comment').trim();
 
     const details = [
-      `Букет: ${data.get('bouquet')}`,
+      document.querySelector('#cart-order-summary:not([hidden])')?.textContent || `Букет: ${data.get('bouquet')}`,
       `Имя: ${data.get('name').trim()}`,
       `Телефон: ${data.get('phone')}`,
       `Электронная почта: ${data.get('email')}`,

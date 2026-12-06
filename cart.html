@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина магазина FlowerShop.">
+  <title>Корзина — FlowerShop</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <span class="site-header__mark" aria-hidden="true">FS</span>
+        <span class="site-header__brand">
+          <span class="site-header__name">FlowerShop</span>
+          <span class="site-header__tagline">Цветы для важных моментов</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" hidden>
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="feature-header-link" href="favorites.html" aria-label="Избранное" data-favorites-link>
+          <span class="feature-header-link__heart" aria-hidden="true">♡</span>
+          <span class="feature-header-link__count" aria-hidden="true" data-favorite-count hidden></span>
+        </a>
+        <a class="feature-header-link" href="account.html" aria-label="Личный кабинет">
+          <span class="feature-person-icon" aria-hidden="true"></span>
+        </a>
+        <a class="feature-header-link" href="cart.html" aria-label="Корзина" aria-current="page">
+          <span class="cart-icon" aria-hidden="true"><i></i></span>
+          <span class="feature-header-link__count" data-cart-count aria-hidden="true" hidden></span>
+        </a>
+        <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      </div>
+    </div>
+  </header>
+
+<main class="feature-main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Корзина</span>
+    </nav>
+    <div class="feature-heading">
+      <div><h1>Корзина</h1><p id="cart-count"></p></div>
+      <a class="button button--secondary" id="cart-catalog-link" href="catalog.html">Продолжить покупки</a>
+    </div>
+    <p class="feature-empty" id="cart-empty">Корзина пока пуста.</p>
+    <div class="cart-layout" id="cart-layout" hidden>
+      <div class="cart-list" id="cart-items"></div>
+      <aside class="cart-summary" aria-labelledby="cart-summary-title">
+        <h2 id="cart-summary-title">Ваш заказ</h2>
+        <dl>
+          <div><dt>Товары</dt><dd id="cart-original"></dd></div>
+          <div><dt>Скидка</dt><dd id="cart-savings"></dd></div>
+          <div class="cart-total"><dt>Итого за букеты</dt><dd id="cart-total"></dd></div>
+        </dl>
+        <small>Стоимость доставки уточняется при оформлении.</small>
+        <a class="button button--primary" href="order.html?cart=1">Оформить заказ</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__identity">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__mark" aria-hidden="true">FS</span>
+          <span class="site-header__brand">
+            <span class="site-header__name">FlowerShop</span>
+            <span class="site-header__tagline">Цветы для важных моментов</span>
+          </span>
+        </a>
+        <p class="site-footer__copyright">© 2026 FlowerShop. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__links">
+        <nav aria-label="Навигация в подвале">
+          <ul class="site-footer__nav">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="about.html">О нас</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      </div>
+
+      <div class="site-footer__contacts">
+        <h2>Контакты</h2>
+        <dl class="site-footer__details">
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/address.png" width="16" height="16" alt="">Адрес</dt>
+            <dd>г. Москва, ул. Арбат, 10</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/phone.png" width="16" height="16" alt="">Телефон</dt>
+            <dd><a href="tel:+79067874323">+7 (906) 787-43-23</a></dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/clock.png" width="16" height="16" alt="">Часы работы</dt>
+            <dd>Ежедневно с 9:00 до 21:00</dd>
+          </div>
+          <div>
+            <dt><img class="site-footer__contact-icon" src="images/icons/email.png" width="16" height="16" alt="">E-mail</dt>
+            <dd><a href="mailto:info@flowershop.ru">info@flowershop.ru</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </footer>
+
+<a class="scroll-top back-to-top" href="#" aria-label="Наверх"><span aria-hidden="true">✿</span></a>
+
+
+  <button class="feature-chat-launcher" type="button" aria-label="Чат" aria-expanded="false" aria-controls="shop-chat" title="Чат FlowerShop">
+    <span class="feature-chat-icon" aria-hidden="true"></span>
+  </button>
+  <dialog class="feature-chat" id="shop-chat" aria-labelledby="shop-chat-title">
+    <div class="feature-chat__heading">
+      <span class="feature-chat__mark" aria-hidden="true">FS</span>
+      <span><strong id="shop-chat-title">Чат FlowerShop</strong><small>Помощник магазина</small></span>
+      <button class="feature-chat__close" type="button" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="feature-chat__messages">
+      <div class="feature-chat__history" role="log" aria-label="Сообщения чата">
+        <p class="feature-chat__message">Здравствуйте! Чем помочь?</p>
+      </div>
+      <div class="feature-chat__topics">
+        <button type="button" data-chat-topic="delivery">Доставка</button>
+        <button type="button" data-chat-topic="payment">Оплата</button>
+        <button type="button" data-chat-topic="bouquet">Подбор букета</button>
+      </div>
+    </div>
+    <form class="feature-chat__compose">
+      <input class="feature-chat__input" type="text" aria-label="Сообщение" placeholder="Напишите вопрос" maxlength="300" required>
+      <button class="feature-chat__send" type="submit" aria-label="Отправить">→</button>
+    </form>
+  </dialog>
+  <p class="cart-status" id="cart-status" role="status"></p>
+</body>
+</html>
