@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Каталог свежих букетов FlowerShop.">
   <title>Каталог букетов — FlowerShop</title>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/catalog-filters.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog-filters.js" defer></script>
 </head>
 
 <body>
@@ -31,7 +40,24 @@
         </ul>
       </nav>
 
-      <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      <div class="site-header__actions">
+        <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" hidden>
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="feature-header-link" href="favorites.html" aria-label="Избранное" data-favorites-link>
+          <span class="feature-header-link__heart" aria-hidden="true">♡</span>
+          <span class="feature-header-link__count" aria-hidden="true" data-favorite-count hidden></span>
+        </a>
+        <a class="feature-header-link" href="account.html" aria-label="Личный кабинет">
+          <span class="feature-person-icon" aria-hidden="true"></span>
+        </a>
+        <a class="feature-header-link" href="cart.html" aria-label="Корзина">
+          <span class="cart-icon" aria-hidden="true"><i></i></span>
+          <span class="feature-header-link__count" data-cart-count aria-hidden="true" hidden></span>
+        </a>
+        <a class="button site-header__order" href="order.html">Оформить заказ</a>
+      </div>
     </div>
   </header>
 
@@ -60,7 +86,7 @@
           <legend>Категория</legend>
 
           <label>
-            <input type="checkbox" name="category" value="all">
+            <input type="checkbox" name="category" value="all" checked>
             Все товары
           </label>
 
@@ -90,10 +116,12 @@
     </aside>
 
     <section class="catalog-products">
+      <p class="catalog-filter-status" id="catalog-filter-status" role="status"></p>
 
       <div class="products-grid">
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="1" data-price="6500" data-category="popular">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="1"><span aria-hidden="true">♡</span></button>
           <span class="product-card__badge">Хит</span>
           <img class="product-card__image" src="images/roses-juliette.jpg" alt="Пионовидные розы Джульетта">
           <h3 class="product-card__title">Пионовидные розы «Джульетта»</h3>
@@ -105,9 +133,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-1.html" aria-label="Подробнее о букете Пионовидные розы «Джульетта»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="1">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="2" data-price="8100" data-category="popular">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="2"><span aria-hidden="true">♡</span></button>
           <span class="product-card__badge">Хит</span>
           <img class="product-card__image" src="images/ranunculus.jpg" alt="Ранункулюсы Пудра">
           <h3 class="product-card__title">Ранункулюсы «Пудра»</h3>
@@ -118,9 +148,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-2.html" aria-label="Подробнее о букете Ранункулюсы «Пудра»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="2">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="3" data-price="3800">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="3"><span aria-hidden="true">♡</span></button>
           <img class="product-card__image" src="images/bush-roses.jpg" alt="Кустовые розы Закат">
           <h3 class="product-card__title">Кустовые розы «Закат»</h3>
           <p class="product-card__description">9 кустовых роз в малиновых оттенках.</p>
@@ -130,9 +162,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-3.html" aria-label="Подробнее о букете Кустовые розы «Закат»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="3">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="4" data-price="3000">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="4"><span aria-hidden="true">♡</span></button>
           <img class="product-card__image" src="images/gladiolus.jpg" alt="Гладиолусы Нежность">
           <span class="product-card__badge">Скидка</span>
           <h3 class="product-card__title">Гладиолусы «Нежность»</h3>
@@ -142,9 +176,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-4.html" aria-label="Подробнее о букете Гладиолусы «Нежность»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="4">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="5" data-price="4900">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="5"><span aria-hidden="true">♡</span></button>
           <img class="product-card__image" src="images/lilies.jpg" alt="Лилии Белый сад">
           <h3 class="product-card__title">Лилии «Белый сад»</h3>
           <p class="product-card__description">7 белоснежных лилий с тонким ароматом.</p>
@@ -153,9 +189,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-5.html" aria-label="Подробнее о букете Лилии «Белый сад»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="5">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="6" data-price="7800" data-category="popular">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="6"><span aria-hidden="true">♡</span></button>
           <img class="product-card__image" src="images/tulips.jpg" alt="Тюльпаны весенние">
           <span class="product-card__badge">Хит</span>
           <h3 class="product-card__title">Тюльпаны весенние</h3>
@@ -165,9 +203,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-6.html" aria-label="Подробнее о букете Тюльпаны весенние">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="6">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="7" data-price="3200">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="7"><span aria-hidden="true">♡</span></button>
           <img class="product-card__image" src="images/daisies.jpg" alt="Ромашки Лето">
           <h3 class="product-card__title">Ромашки «Лето»</h3>
           <p class="product-card__description">Лёгкий полевой букет из ромашек.</p>
@@ -176,9 +216,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-7.html" aria-label="Подробнее о букете Ромашки «Лето»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="7">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="8" data-price="5200">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="8"><span aria-hidden="true">♡</span></button>
           <img class="product-card__image" src="images/peonies.jpg" alt="Пионы Розовое облако">
           <h3 class="product-card__title">Пионы «Розовое облако»</h3>
           <p class="product-card__description">7 крупных пионов в упаковке.</p>
@@ -187,9 +229,11 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-8.html" aria-label="Подробнее о букете Пионы «Розовое облако»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="8">В корзину</button>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-product-id="9" data-price="6500" data-category="new">
+          <button class="feature-favorite" type="button" aria-label="В избранном" aria-pressed="false" data-favorite="9"><span aria-hidden="true">♡</span></button>
           <img class="product-card__image" src="images/mix-basket.jpg" alt="Микс в корзине Любовь">
           <span class="product-card__badge">Новинка</span>
           <h3 class="product-card__title">Микс в корзине «Любовь»</h3>
@@ -199,6 +243,7 @@
             <a class="button button--primary product-card__button" href="order.html">Заказать</a>
             <a class="button button--secondary product-card__button" href="product-9.html" aria-label="Подробнее о букете Микс в корзине «Любовь»">Подробнее</a>
           </div>
+          <button class="button button--secondary cart-add" type="button" data-cart-action="add" data-cart-id="9">В корзину</button>
         </article>
 
       </div>
@@ -258,5 +303,31 @@
 
 <a class="scroll-top back-to-top" href="#" aria-label="Наверх"><span aria-hidden="true">✿</span></a>
 
+
+  <button class="feature-chat-launcher" type="button" aria-label="Чат" aria-expanded="false" aria-controls="shop-chat" title="Чат FlowerShop">
+    <span class="feature-chat-icon" aria-hidden="true"></span>
+  </button>
+  <dialog class="feature-chat" id="shop-chat" aria-labelledby="shop-chat-title">
+    <div class="feature-chat__heading">
+      <span class="feature-chat__mark" aria-hidden="true">FS</span>
+      <span><strong id="shop-chat-title">Чат FlowerShop</strong><small>Помощник магазина</small></span>
+      <button class="feature-chat__close" type="button" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="feature-chat__messages">
+      <div class="feature-chat__history" role="log" aria-label="Сообщения чата">
+        <p class="feature-chat__message">Здравствуйте! Чем помочь?</p>
+      </div>
+      <div class="feature-chat__topics">
+        <button type="button" data-chat-topic="delivery">Доставка</button>
+        <button type="button" data-chat-topic="payment">Оплата</button>
+        <button type="button" data-chat-topic="bouquet">Подбор букета</button>
+      </div>
+    </div>
+    <form class="feature-chat__compose">
+      <input class="feature-chat__input" type="text" aria-label="Сообщение" placeholder="Напишите вопрос" maxlength="300" required>
+      <button class="feature-chat__send" type="submit" aria-label="Отправить">→</button>
+    </form>
+  </dialog>
+  <p class="cart-status" id="cart-status" role="status"></p>
 </body>
 </html>
